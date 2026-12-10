@@ -17,6 +17,7 @@ def main() -> None:
         why = str(heard.get("result") or "").strip()
         text = f"「{who}」が失敗しました" + (f": {why}" if why else "")
         proposals.append({
+            "id": "post_failure",
             "action": "post_webhook",
             "url_param": "outgoing_webhook_url",
             "body": {"text": text},
